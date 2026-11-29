@@ -367,11 +367,11 @@ export class PixiCanvas {
 
 		e.preventDefault();
 		const bounds = this.canvas.getBoundingClientRect();
-		const x = e.pageX - bounds.left;
-		const y = e.pageY - bounds.top;
+		const x = (e.pageX - bounds.left) * this.density;
+		const y = (e.pageY - bounds.top) * this.density;
 		const touch = {
 			type: e.type,
-			position: { x: x * this.density * this.width / bounds.width, y: y * this.density * this.height / bounds.height },
+			position: { x: x * (this.width + (this.screen.x * 2 / this.density)) / bounds.width, y: y * (this.height + (this.screen.y * 2 / this.density)) / bounds.height },
 			id: e.pointerId,
 			time: Date.now(),
 		};
